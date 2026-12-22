@@ -1,0 +1,274 @@
+[
+  {
+    "name": "tabs",
+    "description": "List open tabs with their ids. Pass close to close tabs you no longer need.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "close": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "Tab ids to close"
+        }
+      }
+    }
+  },
+  {
+    "name": "open",
+    "description": "Open a URL and return the page as text with refs like [e12 button \"Save\"]. Opens a background tab, or reuses tab. Works for localhost, and in Chromium for file://.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "URL, or back, forward, reload with tab"
+        },
+        "tab": {
+          "type": "integer",
+          "description": "Reuse this tab"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Most characters to return (default 20000)"
+        }
+      },
+      "required": [
+        "url"
+      ]
+    }
+  },
+  {
+    "name": "look",
+    "description": "Read a page as text with refs, across iframes and shadow DOM. Use find to get only matching lines.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tab": {
+          "type": "integer"
+        },
+        "find": {
+          "type": "string",
+          "description": "Text or regex, case-insensitive"
+        },
+        "links": {
+          "type": "boolean",
+          "description": "Include link URLs"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Most characters to return (default 20000)"
+        }
+      },
+      "required": [
+        "tab"
+      ]
+    }
+  },
+  {
+    "name": "act",
+    "description": "Run steps in order with real input, then return what changed on the page. Each step waits for its target. Put a whole form or flow in one call. JavaScript dialogs are accepted and reported.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tab": {
+          "type": "integer"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "do": {
+                "type": "string",
+                "enum": [
+                  "click",
+                  "fill",
+                  "type",
+                  "press",
+                  "hover",
+                  "scroll",
+                  "drag",
+                  "upload",
+                  "wait"
+                ],
+                "description": "fill sets a field, dropdown or checkbox to value. type sends key by key to on or the focused element. wait waits for on to appear, or for ms."
+              },
+              "on": {
+                "type": "string",
+                "description": "Target: ref (e12), visible text or label (Sign in), or standard CSS selector"
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "boolean",
+                  "number"
+                ],
+                "description": "fill: new value. type: text. press: key such as Enter or Control+A. scroll: pixels, top or bottom"
+              },
+              "to": {
+                "type": "string",
+                "description": "drag: drop target"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "upload: absolute paths. on is the button or file input"
+              },
+              "button": {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "right",
+                  "middle"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "description": "click: 2 for double-click"
+              },
+              "gone": {
+                "type": "boolean",
+                "description": "wait: until on disappears"
+              },
+              "ms": {
+                "type": "integer",
+                "description": "wait: fixed time"
+              }
+            },
+            "required": [
+              "do"
+            ]
+          }
+        },
+        "dismiss": {
+          "type": "boolean",
+          "description": "Cancel JavaScript dialogs instead of accepting them"
+        },
+        "wait": {
+          "type": "integer",
+          "description": "Seconds to wait for each target (default 3)"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Most characters to return (default 8000)"
+        }
+      },
+      "required": [
+        "tab",
+        "steps"
+      ]
+    }
+  },
+  {
+    "name": "eval",
+    "description": "Run JavaScript in the page and return the result. Takes an expression, or statements with return. await works. Also works on pages with a strict CSP.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tab": {
+          "type": "integer"
+        },
+        "code": {
+          "type": "string"
+        },
+        "timeout": {
+          "type": "integer",
+          "description": "Seconds (default 30)"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Most characters to return (default 20000)"
+        }
+      },
+      "required": [
+        "tab",
+        "code"
+      ]
+    }
+  },
+  {
+    "name": "shot",
+    "description": "Take a screenshot, also of background tabs. Prefer look for reading text.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tab": {
+          "type": "integer"
+        },
+        "on": {
+          "type": "string",
+          "description": "Crop to this target"
+        },
+        "full": {
+          "type": "boolean",
+          "description": "Whole page, not only the visible part"
+        },
+        "path": {
+          "type": "string",
+          "description": "Save to this .png or .jpg file instead of returning the image"
+        }
+      },
+      "required": [
+        "tab"
+      ]
+    }
+  },
+  {
+    "name": "logs",
+    "description": "Read console messages, errors and network requests. Pass request to get one response body.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tab": {
+          "type": "integer"
+        },
+        "find": {
+          "type": "string",
+          "description": "Text or regex, case-insensitive"
+        },
+        "request": {
+          "type": "string",
+          "description": "Request id from an earlier logs call"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Most characters to return (default 20000)"
+        }
+      },
+      "required": [
+        "tab"
+      ]
+    }
+  },
+  {
+    "name": "cdp",
+    "description": "Chromium only. Send a raw Chrome DevTools Protocol command to a tab. For anything the other tools do not cover, such as device emulation or PDF.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tab": {
+          "type": "integer"
+        },
+        "method": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "Most characters to return (default 20000)"
+        }
+      },
+      "required": [
+        "tab",
+        "method"
+      ]
+    }
+  }
+]
