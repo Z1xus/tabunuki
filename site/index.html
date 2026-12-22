@@ -3,25 +3,39 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
-    <meta name="description" content="Tabunuki controls your open tabs over MCP.">
+    <meta name="description" content="Browser extension and MCP server that lets AI agents use your own Chromium or Firefox browser without stealing focus">
+    <meta name="theme-color" content="#c98149">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://z1xus.github.io/tabunuki/">
+    <meta property="og:title" content="Tabunuki">
+    <meta property="og:description" content="Let your agents use your browser without stealing focus.">
+    <meta property="og:image" content="https://z1xus.github.io/tabunuki/embed.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <title>Tabunuki</title>
     <link rel="icon" href="icons/icon.svg">
     <link rel="stylesheet" href="page.css">
+    <link rel="stylesheet" href="site.css">
     <script type="module" src="page.js"></script>
   </head>
   <body class="page">
     <form>
       <main>
-        <img src="icons/icon.svg" alt="">
+        <img class="demo" src="demo.svg" alt="You type a commit message in the terminal while Tabunuki signs up on localhost in a browser behind it">
         <h1>Tabunuki</h1>
         <p>Tabunuki controls your open tabs over MCP using <a href="https://developer.chrome.com/docs/extensions/reference/api/debugger">chrome.debugger</a> (CDP) on Chromium and content scripts on Firefox.</p>
+        <nav>
+          <a href="#install">Install</a>
+          <a href="https://github.com/Z1xus/tabunuki">GitHub</a>
+        </nav>
         <blockquote>Can I finish typing this command before you bring Chrome to the front again?</blockquote>
         <section>
-          <h2>Why use it over <a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a>?</h2>
+          <h2>Why use it over <a href="https://github.com/microsoft/playwright-mcp"><img class="logo" src="logos/playwright.svg" alt="">Playwright MCP</a>?</h2>
           <p>Because Playwright MCP sucks:</p>
           <ul>
             <li>It waits 500 ms after a click by default, plus another 500 ms if the click makes a request without navigating. Tabunuki moves on as soon as the page and its requests go quiet.</li>
-            <li>You need Node.js 20+ to run Playwright MCP through npx. Tabunuki is a small native binary written in <a href="https://ziglang.org/">Zig</a> with no runtime dependencies.</li>
+            <li>You need Node.js 20+ to run Playwright MCP through npx. Tabunuki is a small native binary written in <a href="https://ziglang.org/"><img class="logo" src="logos/zig.svg" alt="">Zig</a> with no runtime dependencies.</li>
             <li>The Playwright extension connects to a WebSocket server on localhost. Tabunuki uses <a href="https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging">native messaging</a>, so there's no open port.</li>
             <li>By default the Playwright extension brings your browser to the front. Tabunuki opens tabs in the background without stealing focus.</li>
             <li>Playwright MCP has separate tools for clicking, typing and waiting. Tabunuki can do all three in one call.</li>
@@ -30,7 +44,7 @@
             <li>The Playwright extension only supports Chromium browsers. Tabunuki works in Firefox too.</li>
           </ul>
         </section>
-        <section>
+        <section id="install">
           <div class="row">
             <h2>Install</h2>
             <div class="choice">
@@ -38,9 +52,9 @@
               <label><input type="radio" name="system" value="windows">Windows</label>
             </div>
           </div>
-          <div id="install"></div>
+          <div id="command"></div>
           <p>On Chromium 140+, open chrome://extensions, turn on Developer mode, click Load unpacked and select the folder printed by the install command (~/.local/share/tabunuki).</p>
-          <p>On Firefox 153+, download <a href="https://github.com/Z1xus/tabunuki/releases/latest/download/tabunuki-firefox.zip">tabunuki-firefox.zip</a>, open about:debugging#/runtime/this-firefox, click Load Temporary Add-on and select the ZIP. Firefox removes the unsigned extension when you close it. Load it again after each restart.</p>
+          <p>On Firefox 153+, download <a href="https://github.com/Z1xus/tabunuki/releases/latest/download/tabunuki-firefox.zip"><img class="logo" src="logos/firefox.svg" alt="">tabunuki-firefox.zip</a>, open about:debugging#/runtime/this-firefox, click Load Temporary Add-on and select the ZIP. Firefox removes the unsigned extension when you close it. Load it again after each restart.</p>
           <p>On Firefox you can't use cdp or open file:// URLs, and sites can reject untrusted input events. For eval, click Allow in the extension settings.</p>
           <p>TODO: when I gather enough courage I should probably submit it to the Chrome Web Store and Firefox Add-ons.</p>
         </section>
@@ -62,7 +76,6 @@
           <h2>Privacy</h2>
           <p>Tabunuki has no server and no analytics. Pages and tab addresses go only to the agents you added, through a program on your computer. What an agent does with them is up to that agent.</p>
         </section>
-        <a href="https://github.com/Z1xus/tabunuki">GitHub</a>
       </main>
     </form>
   </body>

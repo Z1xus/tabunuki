@@ -2,6 +2,8 @@
 
 Tabunuki controls your open tabs over MCP using [chrome.debugger](https://developer.chrome.com/docs/extensions/reference/api/debugger) (CDP) on Chromium and content scripts on Firefox.
 
+<img src="site/demo.svg" alt="You type a commit message in the terminal while Tabunuki signs up on localhost in a browser behind it" width="600">
+
 > Can I finish typing this command before you bring Chrome to the front again?
 
 ## Why use it over [<img src="https://playwright.dev/img/playwright-logo.svg" alt="" width="16" height="16" align="absmiddle"> Playwright MCP](https://github.com/microsoft/playwright-mcp)?

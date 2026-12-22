@@ -49,9 +49,5 @@ details .row { padding: 0; }
 
 .page main { min-height: 100vh; align-content: center; padding-block: 48px; }
 body:not(.page) :is(img, h1) { display: none; }
-img { width: 88px; }
-.name { flex: 0 0 96px; font-weight: 500; }
-#install code, #prompt code { white-space: normal; overflow-wrap: anywhere; }
-blockquote { padding-left: 14px; border-left: 3px solid var(--fur); color: var(--soft); }
-ul { padding-left: 18px; display: grid; gap: 6px; }
+main > img { width: 88px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

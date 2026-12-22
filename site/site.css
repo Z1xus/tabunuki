@@ -1,0 +1,12 @@
+html { scroll-behavior: smooth; }
+ul { padding-left: 18px; display: grid; gap: 6px; }
+blockquote { padding-left: 14px; border-left: 3px solid var(--fur); color: var(--soft); }
+nav { display: flex; gap: 8px; }
+nav a { padding: 8px 16px; border-radius: 10px; background: var(--card); color: inherit; font-weight: 500; text-decoration: none; }
+nav a:first-child, nav a:hover { background: var(--fur); color: #33231d; }
+.demo { width: 100%; margin-bottom: 8px; }
+.logo { width: 16px; height: 16px; margin-right: 4px; vertical-align: -2px; }
+.name { flex: 0 0 116px; font-weight: 500; }
+.name .logo { margin-right: 8px; }
+#command code, #prompt code { white-space: normal; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

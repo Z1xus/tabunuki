@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 324" font-family="system-ui, sans-serif" font-size="16">
+  <style>
+    :root { --back: #fffaf1; --card: #fbeedb; --text: #33231d; --soft: #7d6353; --leaf: #2f6b35; --terminal: #33231d; }
+    @media (prefers-color-scheme: dark) { :root { --back: #211612; --card: #33231d; --text: #fbeedb; --soft: #c9ad97; --leaf: #5aa551; --terminal: #4a352c; } }
+    .back { fill: var(--back); }
+    .card { fill: var(--card); }
+    .text { fill: var(--text); }
+    .soft { fill: var(--soft); }
+    .terminal { fill: var(--terminal); }
+    .leaf { transform: translate(47.5px, 4.5px); }
+    .done, .cover { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .leaf, .name, .email, .button, .form, .done, .cover, .commit { animation: 8s infinite; }
+      .leaf { animation-name: leaf; animation-timing-function: ease-in-out; }
+      .name { animation-name: name; }
+      .email { animation-name: email; }
+      .button { animation-name: button; }
+      .form { animation-name: form; }
+      .done { animation-name: done; }
+      .cover { opacity: 1; animation-name: cover; animation-timing-function: steps(27); }
+      .commit { animation-name: commit; }
+    }
+    @keyframes leaf {
+      0%, 8%, 48%, 100% { transform: translate(47.5px, 4.5px); }
+      15%, 19% { transform: translate(180px, 142px) scale(1.6); }
+      23%, 27% { transform: translate(180px, 188px) scale(1.6); }
+      32%, 38% { transform: translate(92px, 234px) scale(1.6); }
+      35% { transform: translate(92px, 234px) scale(1.3); }
+    }
+    @keyframes name { 0%, 17% { opacity: 0; } 17.1%, 97% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes email { 0%, 25% { opacity: 0; } 25.1%, 97% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes button { 0%, 34%, 37%, 100% { opacity: 1; } 35% { opacity: .6; } }
+    @keyframes form { 0%, 37% { opacity: 1; } 38%, 98% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes done { 0%, 38% { opacity: 0; } 40%, 96% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes cover { 0%, 4% { transform: none; } 78%, 100% { transform: translateX(243px); } }
+    @keyframes commit { 0%, 84% { opacity: 0; } 84.1%, 100% { opacity: 1; } }
+  </style>
+  <clipPath id="browser"><rect y="64" width="430" height="236" rx="14"/></clipPath>
+  <clipPath id="screen"><rect x="280" y="216" width="320" height="104" rx="14"/></clipPath>
+
+  <g transform="translate(24 3) scale(.5)">
+    <g fill="#c98149"><circle cx="30" cy="45" r="18"/><circle cx="98" cy="45" r="18"/></g>
+    <g fill="#33231d"><circle cx="31" cy="46" r="10"/><circle cx="97" cy="46" r="10"/></g>
+    <path fill="#c98149" d="M0 122c12 0 17-7 17-19V72c0-20 13-32 33-32h28c20 0 33 12 33 32v31c0 12 5 19 17 19z"/>
+    <path fill="#fbeedb" d="M32 122c0-23 12-39 32-39s32 16 32 39z"/>
+    <path fill="#33231d" d="M17 87c1-15 14-25 28-23 11 2 15 11 12 21-4 13-20 20-40 21zM111 87c-1-15-14-25-28-23-11 2-15 11-12 21 4 13 20 20 40 21z"/>
+    <g fill="#fbeedb"><circle cx="42" cy="82" r="7"/><circle cx="86" cy="82" r="7"/></g>
+    <path fill="#33231d" d="M54 97c0-5 4-7 10-7s10 2 10 7-5 10-10 10-10-5-10-10z"/>
+  </g>
+
+  <rect class="card" y="64" width="430" height="236" rx="14"/>
+  <text class="soft" x="24" y="90">localhost:3000</text>
+  <rect class="back" x="8" y="104" width="414" height="188" rx="8"/>
+  <g class="form">
+    <rect class="card" x="32" y="122" width="230" height="36" rx="8"/>
+    <text class="text name" x="46" y="146">Tanuki</text>
+    <rect class="card" x="32" y="168" width="230" height="36" rx="8"/>
+    <text class="text email" x="46" y="192">tanuki@example.com</text>
+    <g class="button">
+      <rect x="32" y="214" width="96" height="36" rx="8" fill="#c98149"/>
+      <text x="80" y="238" text-anchor="middle" font-weight="500" fill="#33231d">Sign up</text>
+    </g>
+  </g>
+  <g class="done">
+    <path d="m34 141 7 7 13-14" fill="none" stroke="var(--leaf)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="text" x="66" y="147" font-weight="600">Welcome, Tanuki</text>
+  </g>
+
+  <rect class="back" x="276" y="212" width="328" height="112" rx="18" clip-path="url(#browser)"/>
+  <g clip-path="url(#screen)" font-family="ui-monospace, monospace" font-size="15" fill="#fbeedb">
+    <rect class="terminal" x="280" y="216" width="320" height="104"/>
+    <text x="300" y="256" fill="#c98149">$</text>
+    <text x="318" y="256" textLength="243">git commit -m "add sign up"</text>
+    <text class="commit" x="300" y="288" fill="#c9ad97">[main 4f2a91c] add sign up</text>
+    <g class="cover">
+      <rect class="terminal" x="318" y="238" width="282" height="26"/>
+      <rect x="319" y="242" width="8" height="18" fill="#fbeedb"/>
+    </g>
+  </g>
+
+  <g class="leaf">
+    <g transform="scale(.5) translate(-47 -3)">
+      <path fill="#5aa551" d="M63 45C43 39 38 21 47 3c20 3 32 19 27 37-2 5-6 6-11 5z"/>
+      <path fill="none" stroke="#2f6b35" stroke-width="4.5" stroke-linecap="round" d="M54 16c3 12 8 23 16 34"/>
+    </g>
+  </g>
+</svg>

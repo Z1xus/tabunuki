@@ -22,7 +22,7 @@ const systems = {
 };
 
 const form = document.forms[0];
-const [install, commands, lazy] = document.querySelectorAll("#install, #commands, #prompt");
+const [install, commands, lazy] = document.querySelectorAll("#command, #commands, #prompt");
 
 function make(tag, text, className = "") {
   const element = document.createElement(tag);
@@ -44,6 +44,15 @@ function row(text, ...before) {
   return element;
 }
 
+function agentName(agent, logo) {
+  const image = make("img", "", "logo");
+  image.src = `logos/${logo}.svg`;
+  image.alt = "";
+  const name = make("span", agent, "name");
+  name.prepend(image);
+  return name;
+}
+
 function agentCommands() {
   const isRemote = form.place.value === "ssh";
   const local = systems[form.system.value];
@@ -51,18 +60,18 @@ function agentCommands() {
   const remote = ["ssh", postQuantum, "you@this-computer", local.remoteHelper];
   const [command, ...args] = isRemote ? remote.map((part) => part.replaceAll("'", "")) : local.shell;
   const server = `tabunuki ${separator} ${isRemote ? remote.join(" ") : local.helper}`;
-  return {
-    "Claude Code": `claude mcp add -s user ${server}`,
-    Codex: `codex mcp add ${server}`,
-    "VS Code": `code --add-mcp ${quote(JSON.stringify({ name: "tabunuki", command, args }))}`,
-    OpenCode: `opencode mcp add --global ${server}`,
-    "Any other": JSON.stringify({ mcpServers: { tabunuki: { command, args } } }),
-  };
+  return [
+    ["Claude Code", "claude", `claude mcp add -s user ${server}`],
+    ["Codex", "openai", `codex mcp add ${server}`],
+    ["VS Code", "vscode", `code --add-mcp ${quote(JSON.stringify({ name: "tabunuki", command, args }))}`],
+    ["OpenCode", "opencode", `opencode mcp add --global ${server}`],
+    ["Any other", "mcp", JSON.stringify({ mcpServers: { tabunuki: { command, args } } })],
+  ];
 }
 
 function render() {
   install.replaceChildren(row(systems[form.system.value].install));
-  commands.replaceChildren(...Object.entries(agentCommands()).map(([agent, command]) => row(command, make("span", agent, "name"))));
+  commands.replaceChildren(...agentCommands().map(([agent, logo, command]) => row(command, agentName(agent, logo))));
 }
 
 if (navigator.userAgent.includes("Windows")) form.system.value = "windows";
