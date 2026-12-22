@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <meta name="description" content="Tabunuki controls your open tabs over MCP.">
+    <title>Tabunuki</title>
+    <link rel="icon" href="icons/icon.svg">
+    <link rel="stylesheet" href="page.css">
+    <script type="module" src="page.js"></script>
+  </head>
+  <body class="page">
+    <form>
+      <main>
+        <img src="icons/icon.svg" alt="">
+        <h1>Tabunuki</h1>
+        <p>Tabunuki controls your open tabs over MCP using <a href="https://developer.chrome.com/docs/extensions/reference/api/debugger">chrome.debugger</a> (CDP) on Chromium and content scripts on Firefox.</p>
+        <blockquote>Can I finish typing this command before you bring Chrome to the front again?</blockquote>
+        <section>
+          <h2>Why use it over <a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a>?</h2>
+          <p>Because Playwright MCP sucks:</p>
+          <ul>
+            <li>It waits 500 ms after a click by default, plus another 500 ms if the click makes a request without navigating. Tabunuki moves on as soon as the page and its requests go quiet.</li>
+            <li>You need Node.js 20+ to run Playwright MCP through npx. Tabunuki is a small native binary written in <a href="https://ziglang.org/">Zig</a> with no runtime dependencies.</li>
+            <li>The Playwright extension connects to a WebSocket server on localhost. Tabunuki uses <a href="https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging">native messaging</a>, so there's no open port.</li>
+            <li>By default the Playwright extension brings your browser to the front. Tabunuki opens tabs in the background without stealing focus.</li>
+            <li>Playwright MCP has separate tools for clicking, typing and waiting. Tabunuki can do all three in one call.</li>
+            <li>Opening a page gives your agent a link to a snapshot file, so it needs another call to read it. Tabunuki returns the page text right away.</li>
+            <li>You have to approve each connection or copy the Playwright extension's token into your MCP config. Tabunuki needs neither.</li>
+            <li>The Playwright extension only supports Chromium browsers. Tabunuki works in Firefox too.</li>
+          </ul>
+        </section>
+        <section>
+          <div class="row">
+            <h2>Install</h2>
+            <div class="choice">
+              <label><input type="radio" name="system" value="unix" checked>Linux and macOS</label>
+              <label><input type="radio" name="system" value="windows">Windows</label>
+            </div>
+          </div>
+          <div id="install"></div>
+          <p>On Chromium 140+, open chrome://extensions, turn on Developer mode, click Load unpacked and select the folder printed by the install command (~/.local/share/tabunuki).</p>
+          <p>On Firefox 153+, download <a href="https://github.com/Z1xus/tabunuki/releases/latest/download/tabunuki-firefox.zip">tabunuki-firefox.zip</a>, open about:debugging#/runtime/this-firefox, click Load Temporary Add-on and select the ZIP. Firefox removes the unsigned extension when you close it. Load it again after each restart.</p>
+          <p>On Firefox you can't use cdp or open file:// URLs, and sites can reject untrusted input events. For eval, click Allow in the extension settings.</p>
+          <p>TODO: when I gather enough courage I should probably submit it to the Chrome Web Store and Firefox Add-ons.</p>
+        </section>
+        <section id="agents">
+          <div class="row">
+            <h2>Add your agent</h2>
+            <div class="choice">
+              <label><input type="radio" name="place" value="here" checked>This computer</label>
+              <label><input type="radio" name="place" value="ssh">Over SSH</label>
+            </div>
+          </div>
+          <div id="commands"></div>
+        </section>
+        <details>
+          <summary>I'm lazy and want my agent to do it for me</summary>
+          <div id="prompt"></div>
+        </details>
+        <section id="privacy">
+          <h2>Privacy</h2>
+          <p>Tabunuki has no server and no analytics. Pages and tab addresses go only to the agents you added, through a program on your computer. What an agent does with them is up to that agent.</p>
+        </section>
+        <a href="https://github.com/Z1xus/tabunuki">GitHub</a>
+      </main>
+    </form>
+  </body>
+</html>
