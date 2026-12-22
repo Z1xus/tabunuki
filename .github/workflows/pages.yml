@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths: [site/**, extension/icons/**, extension/pages/page.css, .github/workflows/pages.yml]
+  workflow_dispatch:
 
 permissions:
   contents: read
