@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Tabunuki</title>
+    <link rel="icon" href="../icons/32.png">
+    <link rel="stylesheet" href="page.css">
+    <script type="module" src="settings.js"></script>
+  </head>
+  <body>
+    <form>
+      <main>
+        <img src="../icons/icon.svg" alt="">
+        <h1>Settings</h1>
+        <section>
+          <div class="row">
+            <h2>Tabs</h2>
+            <div class="choice">
+              <label><input type="radio" name="tabs" value="all">All</label>
+              <label><input type="radio" name="tabs" value="groups">Groups</label>
+              <label><input type="radio" name="tabs" value="none">None</label>
+            </div>
+          </div>
+          <div id="groups"></div>
+          <button id="share" type="button">Share this tab</button>
+        </section>
+        <section>
+          <div class="row">
+            <h2>Sites</h2>
+            <div class="choice">
+              <label><input type="radio" name="sites" value="all">All</label>
+              <label><input type="radio" name="sites" value="only">Only</label>
+              <label><input type="radio" name="sites" value="except">Except</label>
+            </div>
+          </div>
+          <textarea name="hosts" rows="3" placeholder="github.com" aria-label="Sites, one per line" spellcheck="false"></textarea>
+        </section>
+        <section>
+          <div class="row">
+            <h2>Agents</h2>
+            <div class="choice">
+              <label><input type="radio" name="agents" value="all">All</label>
+              <label><input type="radio" name="agents" value="ask">Ask first</label>
+            </div>
+          </div>
+          <div id="trusted"></div>
+        </section>
+        <section id="code" hidden>
+          <div class="row">
+            <h2>Run code</h2>
+            <button type="button">Allow</button>
+          </div>
+        </section>
+        <a href="https://z1xus.github.io/tabunuki/#agents" target="_blank">Add an agent</a>
+      </main>
+    </form>
+  </body>
+</html>
